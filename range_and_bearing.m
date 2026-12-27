@@ -2,7 +2,7 @@ function [range_km, range_mile, bearing_deg] = range_and_bearing(lat1, lon1, lat
 
 % Computes the range and bearing between two lat/lon positions on
 % surface of the earth using (1) spherical geometry solution. 
-% Note: within 100nmi (1nmi = 1580meters), can assume flat earth with 
+% Note: within 100nmi (1nmi = 1852 meters), can assume flat earth with 
 % error less than 0.3nmi.
 %
 % Inputs: 
@@ -20,7 +20,7 @@ function [range_km, range_mile, bearing_deg] = range_and_bearing(lat1, lon1, lat
 %-------------------------------------------------------------------------
 
 %-Constants
-R = 6378.137;                % equitorial radius of the earth (km) - WGS84
+R = 6371;                    % mean radius of the earth (km)
 
 %-Convert positions to ECEF coordinates
 az = R*sind(lat1);
@@ -35,10 +35,9 @@ by = R*cosd(lat2)*sind(lon2);
 A = [ax ay az]';
 B = [bx by bz]';
 
-%-Compute dot product and calulate range
-%theta_c = acos(dot(A,B)./(norm(A)*norm(B)));
-%theta_c = acos(dot(A,B)./(R^2));
-theta_c = acos(sind(lat1)*sind(lat2)+cosd(lat1)*cosd(lat2)*cosd(lon1-lon2));
+%-Compute angle between the vectors, then the range
+% (atan2 stays accurate when the two points are close together)
+theta_c = atan2(norm(cross(A,B)), dot(A,B));
 
 range_km = R*theta_c;
 range_mile = R*theta_c * .621371;

@@ -4,9 +4,9 @@ function [Az,El,rho] = geostat_azel(theta_e, phi_e, phi_s, hemisphere)
 %
 % Inputs: 
 %   theta_e -       Observer latitude (eg. 39.0 N)
-%   phi_e -         Observer longitude (eg. 110.0 W)
-%   phi_s -         satellite longitude (eg. 119 for DirectTV 7S) 
-%   hemisphere -    1 = northern hemisphere, 2 = southern hemisphere
+%   phi_e -         Observer longitude (east positive, eg. -110.0)
+%   phi_s -         satellite longitude (east positive, eg. -119.0) 
+%   hemisphere -    not used, kept so older scripts still run
 %
 % Ouputs:
 %   az -        Satellite azimuth from observer position
@@ -28,26 +28,9 @@ phi_se = phi_s - phi_e;
 delta = 0;                  % declination (or inclination)
 eta_s = asind( sind(delta)*sind(theta_e) + cosd(delta)*cosd(theta_e)*cosd(phi_se) );
 El = atand( (sind(eta_s) - R/rs)/cosd(eta_s) );
-Az = atand( sind(phi_se)/(cosd(theta_e)*tand(delta) - sind(theta_e)*cosd(phi_se)) );
 
-%-Make corrections for hemisphere and earth azimuth quadrant
-if hemisphere == 1          % northern hemisphere
-    if phi_se < 0
-        Az = 180 + Az;
-    elseif phi_se > 0
-        Az = 180 - abs(Az);
-    else
-        Az = Az;
-    end   
-elseif hemisphere == 2      % southern hemisphere
-    if phi_se < 0
-        Az = 360 - Az;
-    elseif phi_se > 0
-        Az = 180 - Az;
-    else
-        Az = Az;
-    end
-end
+%-atan2 gives the correct quadrant in both hemispheres
+Az = mod(atan2( sind(phi_se), -sind(theta_e)*cosd(phi_se) )*180/pi, 360);
    
 %-Compute range from observer to satellite
 rho = sqrt( rs^2 - R^2*cosd(El)^2 ) - R*sind(El);

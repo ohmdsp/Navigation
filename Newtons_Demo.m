@@ -3,7 +3,7 @@
 % (x1-x0)^2 + (y1-y0)^2  = r1^2
 % (x2-x0)^2 + (y2-y0)^2  = r2^2
 %
-% Author: David Ohm
+% Author: ohmdsp
 % -----------------------------------------------------
 
 % Starting coordinates

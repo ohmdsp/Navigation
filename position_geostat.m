@@ -2,7 +2,7 @@
 % Find position from intercept and azimuth for two or more
 % geostationary satellites. See 2020 Nautical Almanac pg. 282.
 %
-% Author: David Ohm
+% Author: ohmdsp
 % -----------------------------------------------------
 clear all;close all;clc
 
@@ -11,8 +11,8 @@ R = 6378.137;                % equitorial radius of the earth (km) - WGS84
 rs = 42200;                  % mean radius of geostationary orbit (km)
 
 %-True position
-lat = 39.1427;
-lon = -76.8606;
+lat = 38.8895;                % Washington Monument
+lon = -77.0353;
 
 %-Azimuth and Elevation Observations
 [Zo1,Ho1,rho1] = geostat_azel(lat, lon, -115.0, 1);
@@ -25,7 +25,7 @@ Lf = -75;               % observer longitude
 
 %-Start iteration
 d = 100;
-while d > 20
+while d > 0.01        % nautical miles
 
     %-Intercept and azimuth calculations (based on assumed position)
     [Z1,Hc1,rho1] = geostat_azel(Bf, Lf, -115, 1);
@@ -48,14 +48,14 @@ while d > 20
     Bi = Bf + (C*D - B*E)/G;
 
     %-Calculate distand between initial estimated position and new estimate
-    d = 60*sqrt( ((Li-Lf)^2*cosd(Lf)^2 + (Bi - Bf)^2 ) );
+    d = 60*sqrt( ((Li-Lf)^2*cosd(Bf)^2 + (Bi - Bf)^2 ) );
     
     Lf = Li;
     Bf = Bi;
     
 end
 
-disp(['Estimated position is latitude = ' num2str(Bf) ', longitude = ' num2str(Lf) ])
+disp(['Estimated position is latitude = ' num2str(Bf,'%.4f') ', longitude = ' num2str(Lf,'%.4f') ])
 
 
   

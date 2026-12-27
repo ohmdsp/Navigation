@@ -6,8 +6,8 @@ function [height, radius] = orbit_height(T)
 %   T       -   Period of orbit (seconds)
 %   
 % Ouputs:
-%   height  -   Satellite height above the surface of earth (meters)
-%   radius   -   Satellite orbit radius (meters)
+%   height  -   Satellite height above the surface of earth (km)
+%   radius   -   Satellite orbit radius (km)
 %
 % Author: ohmdsp
 %-------------------------------------------------------------------------

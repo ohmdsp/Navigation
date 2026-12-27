@@ -4,7 +4,7 @@
 %
 % Inputs: 
 %   lat -           Observer latitude (eg. 39.0 N)
-%   lon -           Observer longitude (eg. 110.0 W)
+%   lon -           Observer longitude (east positive, eg. -77.0)
 %   SHA -           Sidereal hour angle (degrees west of vernal equinox)
 %   dec -           declination (degrees north/south of celestial equator)
 %   GHA_Aries -     Greenwich Mean Hour Angle for Aries
@@ -16,10 +16,9 @@
 % Author: ohmdsp
 %-------------------------------------------------------------------------
  
-% Example: Observer position at 04:05:10(UTC) October
-% 14th, 2020.
-lat = 32.00;            % earth observer latitude
-lon = -110.00;           % earth observer longitude  
+% Example: Washington Monument at 19:50:00 (UT) December 29th, 2020.
+lat = 38.8895;           % earth observer latitude
+lon = -77.0353;           % earth observer longitude  
 yyyy = 2020;
 mm = 12;
 dd = 29;

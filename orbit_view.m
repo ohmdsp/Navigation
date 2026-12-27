@@ -7,10 +7,10 @@ function [sqmview, sqmlview, coverage, N] = orbit_view(height)
 %   height       -   Height of orbit (km)
 %   
 % Ouputs:
-%   sqmview     -   Approximate visability in meters^2
-%   sqmlview    -   Approximate visability in square miles
+%   sqmview     -   Approximate visibility in square km
+%   sqmlview    -   Approximate visibility in square miles
 %   coverage    -   Approximate % coverage of earth by single satellite
-%   N           -   Number of satellites needed to cover entire earth 
+%   N           -   Lower limit on satellites needed to cover entire earth 
 %
 % Author: ohmdsp
 %-------------------------------------------------------------------------
@@ -18,16 +18,15 @@ function [sqmview, sqmlview, coverage, N] = orbit_view(height)
 %-Constants
 Re = 6378.137;          % equitorial radius of the earth (km) - WGS84
 
-%-Compute view area
-theta = acos(Re/(Re + height));
-s = Re*theta;
-smiles = s / 1.60934;       % conversion from meters to miles 
-sqmview = s^2;              % footprint in square km
-sqmlview = smiles^2;        % footprint in square miles
+%-Compute view area (spherical cap out to the horizon)
+theta = acos(Re/(Re + height));              % angle from satellite point to horizon
+sqmview = 2*pi*Re^2*(1 - cos(theta));        % footprint in square km
+sqmlview = sqmview / 1.609344^2;             % footprint in square miles
 
 %-Compute % coverage of earth surface by one satellite
 R_area = 4*pi*Re^2;      % square km
-coverage = sqmview/R_area * 100;     % percentage of earthcoverage 
+coverage = sqmview/R_area * 100;     % percentage of earth coverage 
 
-%-Compute number of satellites needed to cover entire earth surface
+%-Lower limit on the number of satellites needed to cover the entire earth
+% (footprints must overlap, so the real number is larger)
 N = ceil(100/coverage);

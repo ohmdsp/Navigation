@@ -1,4 +1,4 @@
-% Script clestNav.m
+% Script celestNav.m
 % Algorithm for computing position estimated by celestial navigation
 % (checked using 2018 and 2020 nautical almanac example)
 %
@@ -32,7 +32,7 @@ v_h = 325;
 %   For example, 20h GHA_0 = 210deg19.0 from nautical almanac. This converts
 %   210.3167 decimal degrees. Likewise 21h GHA_1 = 225.3583. If
 %   obeservation of Regulus was made at time is at 20:39:23, so 
-%   x = 39/60+23/360 = 0.6564. Therefore, GHA = 220.1840
+%   x = 39/60+23/3600 = 0.6564. Therefore, GHA = 220.1840
 %
 %   Then compute GHA1 (GHA for Regulus) by GHA1 = GHA+SHA. Look up SHA 
 %   for Regulus in Nautical Almanac.
