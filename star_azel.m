@@ -16,19 +16,19 @@
 % Author: ohmdsp
 %-------------------------------------------------------------------------
  
-% Example: Washington Monument at 19:50:00 (UT) December 29th, 2020.
-lat = 38.8895;           % earth observer latitude
-lon = -77.0353;           % earth observer longitude  
+% Example: Lone Tree, Colorado at 04:00:00 (UT) October 14th, 2020.
+lat = 39.54;             % earth observer latitude
+lon = -104.90;            % earth observer longitude  
 yyyy = 2020;
-mm = 12;
-dd = 29;
-HH = 19;
-MM = 50;
+mm = 10;
+dd = 14;
+HH = 4;
+MM = 0;
 SS = 00;
 
-%-Example: Star is Arcturus, Convert data to decimal degrees 
-SHA = 145 + 51.1/60;
-dec = 19 + 04.4/60;
+%-Example: Star is Vega, Convert data to decimal degrees 
+SHA = 80 + 35.6/60;
+dec = 38 + 48.5/60;
 GHA_Aries = calc_GHA_Aries(yyyy,mm,dd,HH,MM,SS);
 
 %-Compute Azimuth and Elevation angles from location to celestial object

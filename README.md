@@ -11,6 +11,7 @@ The code goes with a series of posts at [ohmdsp.github.io](https://ohmdsp.github
 | `range_and_bearing.m` | Great circle range and starting bearing |
 | `newtons_method.m` | Newton's method for one equation, two circles on a flat map, and two stars |
 | `Newtons_Demo.m` | Newton's method for the intersection of two circles |
+| `star_fix.m` | Position of a moving ship from three stars, using Newton's method with least squares |
 | `celestNav.m` | Position from three star sights taken on a moving ship |
 | `star_azel.m` | Azimuth and elevation of a star |
 | `calcHCZ.m` | Star elevation and azimuth from declination and local hour angle |
