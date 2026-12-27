@@ -17,6 +17,7 @@ The code goes with a series of posts at [ohmdsp.github.io](https://ohmdsp.github
 | `calcHCZ.m` | Star elevation and azimuth from declination and local hour angle |
 | `calc_GHA_Aries.m` | Greenwich hour angle of Aries for a date and time |
 | `geostat_azel.m` | Azimuth, elevation, and range to a geostationary satellite |
+| `tv_satellite_fix.m` | Position from the elevation of two TV satellites, treating them like stars |
 | `position_geostat.m` | Position from azimuth and elevation of geostationary satellites, using least squares |
 | `position_geostat_newtons.m` | Position from the elevation of two geostationary satellites, using Newton's method |
 | `gps_azel.m` | Azimuth, elevation, and range to a GPS satellite from almanac data |
