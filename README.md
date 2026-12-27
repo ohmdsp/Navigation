@@ -13,6 +13,7 @@ The code goes with a series of posts at [ohmdsp.github.io](https://ohmdsp.github
 | `Newtons_Demo.m` | Newton's method for the intersection of two circles |
 | `star_fix.m` | Position of a moving ship from three stars, using Newton's method with least squares |
 | `celestNav.m` | Position from three star sights taken on a moving ship |
+| `lunar_distance.m` | Greenwich time and longitude from the angle between the Moon and a star |
 | `star_azel.m` | Azimuth and elevation of a star |
 | `calcHCZ.m` | Star elevation and azimuth from declination and local hour angle |
 | `calc_GHA_Aries.m` | Greenwich hour angle of Aries for a date and time |
