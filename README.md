@@ -9,6 +9,7 @@ The code goes with a series of posts at [ohmdsp.github.io](https://ohmdsp.github
 | `great_small_circles.m` | Great circle distance and heading, small circles, and a fix from two circles of position |
 | `great_circle.m` | Great circle distance between two positions |
 | `range_and_bearing.m` | Great circle range and starting bearing |
+| `newtons_method.m` | Newton's method for one equation, two circles on a flat map, and two stars |
 | `Newtons_Demo.m` | Newton's method for the intersection of two circles |
 | `celestNav.m` | Position from three star sights taken on a moving ship |
 | `star_azel.m` | Azimuth and elevation of a star |
