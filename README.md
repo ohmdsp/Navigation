@@ -21,6 +21,7 @@ The code goes with a series of posts at [ohmdsp.github.io](https://ohmdsp.github
 | `tv_satellite_fix.m` | Position from the elevation of two TV satellites, treating them like stars |
 | `position_geostat.m` | Position from azimuth and elevation of geostationary satellites, using least squares |
 | `position_geostat_newtons.m` | Position from the elevation of two geostationary satellites, using Newton's method |
+| `gps_fix.m` | GPS position and clock error from four satellites, using Newton's method |
 | `gps_azel.m` | Azimuth, elevation, and range to a GPS satellite from almanac data |
 | `orbit_height.m` | Orbit height and radius from the orbit period |
 | `orbit_view.m` | Area of the Earth that a satellite can see |
